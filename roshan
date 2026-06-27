@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(135deg,#ff4d6d,#ff9eb5);
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#start{
+    text-align:center;
+}
+
+button{
+    padding:18px 45px;
+    font-size:24px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff2e63;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#message{
+    display:none;
+    text-align:center;
+    color:white;
+    animation:fade 2s;
+}
+
+h1{
+    font-size:48px;
+    line-height:1.5;
+    text-shadow:2px 2px 10px rgba(0,0,0,.3);
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.heart{
+    position:absolute;
+    top:-40px;
+    font-size:30px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+    <div style="font-size:70px;">🥹🫶❤️😚</div><br>
+    <button onclick="openLove()">ENTER</button>
+</div>
+
+<div id="message">
+<h1>
+I loveeeeeeeeeeee youuuuuuuu sooooooooo muchhhhhh meroooo mutuuuu ❤️<br><br>
+
+You are very special for me 🫶😚❤️🥹🫂
+</h1>
+</div>
+
+<script>
+function openLove(){
+document.getElementById("start").style.display="none";
+document.getElementById("message").style.display="block";
+
+setInterval(createHeart,200);
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+const emojis=["❤️","🫶"];
+heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+</script>
+
+</body>
+</html>
